@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leafre</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="desktop-stage">
+    <!-- Main App Window -->
+    <div class="ms-window">
+      <!-- Native Draggable Title Bar -->
+      <header class="ms-titlebar" id="titlebar" data-tauri-drag-region>
+        <div class="ms-titlebar-left" data-tauri-drag-region>
+          <svg class="ms-app-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 3L18.5 9.5L22 8L20.8 13.5L27 11.5L25.5 15.5L28.5 17.8L22.5 20.8L23.8 23.5L17.4 22.8L17.1 29H14.9L14.6 22.8L8.2 23.5L9.5 20.8L3.5 17.8L6.5 15.5L5 11.5L11.2 13.5L10 8L13.5 9.5L16 3Z" fill="url(#leafG)" stroke="#8a3800" stroke-width="1.3" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="leafG" x1="16" y1="3" x2="16" y2="29" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffd75e"/>
+                <stop offset="100%" stop-color="#e3640a"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="ms-app-name" data-tauri-drag-region>Leafre</span>
+        </div>
+        <div class="ms-win-controls">
+          <button class="ms-win-btn min" id="btn-win-min" title="Minimize" aria-label="Minimize">
+            <svg viewBox="0 0 12 12"><line x1="2" y1="6.5" x2="10" y2="6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+          <button class="ms-win-btn close" id="btn-win-close" title="Close" aria-label="Close">
+            <svg viewBox="0 0 12 12"><line x1="2.5" y1="2.5" x2="9.5" y2="9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><line x1="9.5" y1="2.5" x2="2.5" y2="9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Inner Pearl-Gray Body -->
+      <div class="ms-inner">
+        <!-- Classic Orange/Silver Folder Tabs -->
+        <nav class="ms-tabs">
+          <button class="ms-tab active" data-view="acquire">DOWNLOAD</button>
+          <button class="ms-tab" data-view="vault">LIBRARY <span id="vault-badge" class="ms-tab-count hidden">0</span></button>
+          <button class="ms-tab" data-view="settings">SETTINGS</button>
+        </nav>
+
+        <!-- TAB 1: DOWNLOAD -->
+        <main id="view-acquire" class="ms-pane active">
+          <!-- Section 1: Video Link & Preview -->
+          <section class="ms-section">
+            <div class="ms-sec-head">
+              <span class="ms-sec-bullet"></span>
+              <span>VIDEO SOURCE</span>
+              <span class="ms-sec-hint">YouTube · X / Twitter · TikTok · Instagram · +1000 sites</span>
+            </div>
+
+            <div class="ms-sec-body">
+              <div class="ms-row url-row">
+                <span class="ms-pill-label">LINK</span>
+                <div class="ms-input-well flex-1">
+                  <input id="url-input" type="text" placeholder="Paste video URL here..." autocomplete="off" spellcheck="false" />
+                  <button id="btn-clear" class="ms-clear-x hidden" title="Clear">×</button>
+                </div>
+                <button id="btn-paste" class="ms-btn silver">Paste</button>
+                <button id="btn-analyze" class="ms-btn blue">Check Link</button>
+              </div>
+
+              <!-- Compact Preview Slot -->
+              <div id="preview-empty" class="ms-preview-empty">
+                Paste a link and click <b>Check Link</b> to see video details and available CC subtitles, or click <b>Download</b> right away.
+              </div>
+
+              <div id="preview-loaded" class="ms-preview-card hidden">
+                <div class="ms-thumb-slot">
+                  <img id="hero-thumb" alt="Thumbnail" />
+                  <span id="hero-duration" class="ms-dur-tag">00:00</span>
+                </div>
+                <div class="ms-preview-info">
+                  <div class="ms-preview-title" id="hero-title">Video Title</div>
+                  <div class="ms-preview-sub" id="hero-uploader">Uploader</div>
+                  <div class="ms-preview-tags">
+                    <span class="ms-tag platform" id="hero-platform">WEB</span>
+                    <span class="ms-tag res" id="hero-res-badge">HD</span>
+                    <span class="ms-tag cc" id="hero-cc-badge">CC</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Two-Column Stat/Options Grid -->
+          <div class="ms-two-col">
+            <!-- Left Section: Quality & Output -->
+            <section class="ms-section">
+              <div class="ms-sec-head">
+                <span class="ms-sec-bullet"></span>
+                <span>QUALITY &amp; OUTPUT</span>
+              </div>
+              <div class="ms-sec-body stat-rows">
+                <div class="ms-row">
+                  <span class="ms-pill-label">QUALITY</span>
+                  <div class="ms-btn-group" id="quality-group">
+                    <button class="ms-opt" data-quality="best">Best</button>
+                    <button class="ms-opt active" data-quality="1080">1080p</button>
+                    <button class="ms-opt" data-quality="720">720p</button>
+                    <button class="ms-opt" data-quality="480">480p</button>
+                    <button class="ms-opt" data-quality="audio">Audio</button>
+                  </div>
+                </div>
+
+                <div class="ms-row">
+                  <span class="ms-pill-label">FORMAT</span>
+                  <div class="ms-btn-group" id="format-group">
+                    <button class="ms-opt active" data-format="mp4">MP4</button>
+                    <button class="ms-opt" data-format="mkv">MKV</button>
+                    <button class="ms-opt" data-format="mp3">MP3</button>
+                    <button class="ms-opt" data-format="m4a">M4A</button>
+                  </div>
+                </div>
+
+                <div class="ms-row">
+                  <span class="ms-pill-label">COOKIES</span>
+                  <select id="cookies-select" class="ms-select flex-1">
+                    <option value="none">None (Guest)</option>
+                    <option value="edge">Microsoft Edge</option>
+                    <option value="chrome">Google Chrome</option>
+                    <option value="firefox">Firefox</option>
+                  </select>
+                </div>
+
+                <div class="ms-row">
+                  <span class="ms-pill-label">FOLDER</span>
+                  <div class="ms-input-well flex-1">
+                    <input id="output-dir-input" type="text" readonly />
+                  </div>
+                  <button id="btn-browse" class="ms-btn silver sm">Browse</button>
+                  <button id="btn-open-output-top" class="ms-btn silver sm" title="Open Folder">Open</button>
+                </div>
+
+                <label class="ms-check-line" for="auto-open-checkbox">
+                  <input type="checkbox" id="auto-open-checkbox" />
+                  <span>Open folder when finished</span>
+                </label>
+              </div>
+            </section>
+
+            <!-- Right Section: Subtitles (CC) -->
+            <section class="ms-section">
+              <div class="ms-sec-head">
+                <span class="ms-sec-bullet"></span>
+                <span>SUBTITLES (CC)</span>
+              </div>
+              <div class="ms-sec-body stat-rows">
+                <label class="ms-check-box-bar" for="subtitles-checkbox">
+                  <input type="checkbox" id="subtitles-checkbox" checked />
+                  <strong>Add Subtitles (CC)</strong>
+                  <span class="ms-check-hint">Download captions with video</span>
+                </label>
+
+                <div id="subtitle-options" class="stat-rows">
+                  <div class="ms-row">
+                    <span class="ms-pill-label">MODE</span>
+                    <div class="ms-btn-group" id="sub-mode-group">
+                      <button class="ms-opt active" data-submode="burn" title="Permanently visible on video">Burn-in</button>
+                      <button class="ms-opt" data-submode="soft" title="Toggleable CC track">Soft Track</button>
+                      <button class="ms-opt" data-submode="file" title="Save separate .vtt/.srt file">Sub File</button>
+                    </div>
+                  </div>
+
+                  <div class="ms-row">
+                    <span class="ms-pill-label">LANG</span>
+                    <select id="sub-lang-select" class="ms-select flex-1">
+                      <option value="en">English [en]</option>
+                    </select>
+                  </div>
+
+                  <div id="burn-style-section" class="stat-rows">
+                    <div class="ms-row">
+                      <span class="ms-pill-label">STYLE</span>
+                      <div class="ms-btn-group" id="sub-style-group">
+                        <button class="ms-opt active" data-substyle="cinema">Clean White</button>
+                        <button class="ms-opt" data-substyle="boxed">Dark Box</button>
+                        <button class="ms-opt" data-substyle="gold">Yellow</button>
+                      </div>
+                    </div>
+
+                    <div class="ms-row">
+                      <span class="ms-pill-label">SIZE</span>
+                      <div class="ms-btn-group compact" id="sub-size-group">
+                        <button class="ms-opt" data-subsize="small">Small</button>
+                        <button class="ms-opt active" data-subsize="medium">Medium</button>
+                        <button class="ms-opt" data-subsize="large">Large</button>
+                      </div>
+                    </div>
+
+                    <div class="ms-sub-preview">
+                      <span id="sub-preview-text" class="sub-preview-text style-cinema size-medium">
+                        Sample subtitle text preview
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </main>
+
+        <!-- TAB 2: LIBRARY -->
+        <main id="view-vault" class="ms-pane">
+          <section class="ms-section flex-fill">
+            <div class="ms-sec-head">
+              <span class="ms-sec-bullet"></span>
+              <span>DOWNLOADED FILES</span>
+              <button class="ms-head-btn" id="btn-open-vault-folder">Open Folder</button>
+            </div>
+            <div id="vault-list" class="ms-vault-list"></div>
+          </section>
+        </main>
+
+        <!-- TAB 3: SETTINGS -->
+        <main id="view-settings" class="ms-pane">
+          <div class="ms-two-col">
+            <section class="ms-section">
+              <div class="ms-sec-head">
+                <span class="ms-sec-bullet"></span>
+                <span>DEFAULTS</span>
+              </div>
+              <div class="ms-sec-body stat-rows">
+                <div class="ms-row">
+                  <span class="ms-pill-label">FOLDER</span>
+                  <div class="ms-input-well flex-1">
+                    <input id="set-output-dir" type="text" readonly />
+                  </div>
+                  <button id="btn-set-browse" class="ms-btn silver sm">Browse</button>
+                </div>
+
+                <div class="ms-row">
+                  <span class="ms-pill-label">QUALITY</span>
+                  <select id="set-default-quality" class="ms-select flex-1">
+                    <option value="best">Best / 4K</option>
+                    <option value="1080">1080p</option>
+                    <option value="720">720p</option>
+                    <option value="480">480p</option>
+                    <option value="audio">Audio Only</option>
+                  </select>
+                </div>
+
+                <div class="ms-row">
+                  <span class="ms-pill-label">SUB MODE</span>
+                  <select id="set-default-submode" class="ms-select flex-1">
+                    <option value="burn">Burn-in (Permanent)</option>
+                    <option value="soft">Soft Track</option>
+                    <option value="file">Separate File</option>
+                  </select>
+                </div>
+
+                <div class="ms-row" style="justify-content: flex-end; margin-top: 4px;">
+                  <button id="btn-save-settings" class="ms-btn lime">Save Defaults</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="ms-section">
+              <div class="ms-sec-head">
+                <span class="ms-sec-bullet"></span>
+                <span>TOOLS &amp; UPDATE</span>
+              </div>
+              <div class="ms-sec-body stat-rows">
+                <div class="ms-row">
+                  <span class="ms-pill-label">YT-DLP</span>
+                  <div class="ms-stat-val flex-1" id="diag-ytdlp">Checking...</div>
+                </div>
+                <div class="ms-row">
+                  <span class="ms-pill-label">FFMPEG</span>
+                  <div class="ms-stat-val flex-1" id="diag-ffmpeg">Checking...</div>
+                </div>
+                <div class="ms-row">
+                  <span class="ms-pill-label">PATH</span>
+                  <div class="ms-stat-val mono flex-1" id="diag-ffmpeg-path">-</div>
+                </div>
+                <div class="ms-row" style="justify-content: flex-end; margin-top: 4px;">
+                  <button id="btn-update-ytdlp" class="ms-btn blue">Update yt-dlp</button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+
+      <!-- Bottom Status and Progress Bar -->
+      <footer class="ms-statusbar">
+        <div class="ms-exp-wrap">
+          <div class="ms-exp-top">
+            <span class="ms-stage-badge" id="dock-stage">READY</span>
+            <span class="ms-status-msg" id="dock-detail">Waiting for a video link</span>
+            <span class="ms-status-telem" id="dock-telemetry"></span>
+          </div>
+          <div class="ms-exp-track">
+            <div class="ms-exp-fill" id="dock-bar" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="ms-status-actions">
+          <button id="btn-quick-play" class="ms-btn blue hidden">Play</button>
+          <button id="btn-quick-folder" class="ms-btn silver hidden">Folder</button>
+          <button id="btn-cancel" class="ms-btn red hidden">Cancel</button>
+          <button id="btn-download" class="ms-btn orange lg">DOWNLOAD</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
