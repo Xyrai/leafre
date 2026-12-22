@@ -2,6 +2,10 @@
 
 A lightweight native desktop video and subtitle downloader built with Rust and Tauri v2, powered by `yt-dlp` and `FFmpeg`. Works on Windows and macOS.
 
+## Download
+
+Grab the latest prebuilt binary from the [Releases](https://github.com/Xyrai/leafre/releases) page.
+
 ## Features
 
 - Downloads videos from YouTube, X / Twitter, TikTok, Instagram, Twitch, Reddit, and 1,000+ supported sites.
@@ -16,33 +20,32 @@ A lightweight native desktop video and subtitle downloader built with Rust and T
 
 ## Requirements
 
-- [Rust](https://rustup.rs) (`cargo`)
 - `yt-dlp`
 - `FFmpeg` (with `libass` for subtitle burn-in)
+- [Rust](https://rustup.rs) (`cargo`) if building from source
 
-## Build
+## Build from Source
 
 ```bash
-cd src-tauri
 cargo build --release
 ```
 
-Output binaries:
-- **Windows:** `src-tauri/target/release/leafre.exe`
-- **macOS:** `src-tauri/target/release/leafre` (or run `cargo tauri build` to create a `.app` / `.dmg` bundle)
+Output binary:
+- **Windows:** `target/release/leafre.exe`
+- **macOS:** `target/release/leafre`
 
 ## Project Structure
 
 ```
-src-tauri/
-  Cargo.toml
-  tauri.conf.json
-  build.rs
-  capabilities/default.json
-  icons/
-  src/main.rs
+src/
+  main.rs
 ui/
   index.html
   styles.css
   app.js
+icons/
+capabilities/
+Cargo.toml
+tauri.conf.json
+build.rs
 ```

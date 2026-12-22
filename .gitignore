@@ -1,5 +1,5 @@
-/src-tauri/target/
-/src-tauri/gen/schemas/
+/target/
+/gen/
 *.exe
 *.log
 .DS_Store
